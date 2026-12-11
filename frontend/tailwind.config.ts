@@ -1,0 +1,63 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  darkMode: "class",
+  content: ["./src/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        // Brand palette (Duolingo's published color names)
+        feather: { DEFAULT: "#58CC02", dark: "#58A700" },
+        mask: "#89E219",
+        macaw: { DEFAULT: "#1CB0F6", dark: "#1899D6" },
+        cardinal: { DEFAULT: "#FF4B4B", dark: "#EA2B2B" },
+        bee: { DEFAULT: "#FFC800", dark: "#E5B400" },
+        fox: { DEFAULT: "#FF9600", dark: "#E08600" },
+        beetle: { DEFAULT: "#CE82FF", dark: "#A568CC" },
+        humpback: "#2B70C9",
+        // Neutrals
+        eel: "#4B4B4B",
+        wolf: "#777777",
+        hare: "#AFAFAF",
+        swan: "#E5E5E5",
+        polar: "#F7F7F7",
+        // Theme-aware surfaces (defined in globals.css, flip in dark mode)
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        "surface-2": "rgb(var(--surface-2) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        "ink-soft": "rgb(var(--ink-soft) / <alpha-value>)",
+        correct: { bg: "rgb(var(--correct-bg) / <alpha-value>)", DEFAULT: "#58A700" },
+        wrong: { bg: "rgb(var(--wrong-bg) / <alpha-value>)", DEFAULT: "#EA2B2B" },
+      },
+      fontFamily: {
+        // Duolingo's "Feather Bold"/"DIN Rounded" are proprietary; Nunito is the closest open font.
+        sans: ["Nunito", "DIN Round Pro", "system-ui", "sans-serif"],
+      },
+      borderRadius: { duo: "16px" },
+      keyframes: {
+        shake: {
+          "0%,100%": { transform: "translateX(0)" },
+          "20%,60%": { transform: "translateX(-6px)" },
+          "40%,80%": { transform: "translateX(6px)" },
+        },
+        pop: {
+          "0%": { transform: "scale(0.9)" },
+          "60%": { transform: "scale(1.06)" },
+          "100%": { transform: "scale(1)" },
+        },
+        "slide-up": {
+          from: { transform: "translateY(100%)" },
+          to: { transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        shake: "shake 0.35s ease-in-out",
+        pop: "pop 0.25s ease-out",
+        "slide-up": "slide-up 0.25s ease-out",
+      },
+    },
+  },
+  plugins: [],
+};
+export default config;

@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 255 255 255;
+  --surface-2: 247 247 247;
+  --line: 229 229 229;
+  --ink: 75 75 75;
+  --ink-soft: 119 119 119;
+  --correct-bg: 215 255 184;
+  --wrong-bg: 255 223 224;
+}
+
+.dark {
+  --surface: 19 31 36;
+  --surface-2: 32 47 54;
+  --line: 55 70 79;
+  --ink: 241 247 251;
+  --ink-soft: 175 175 175;
+  --correct-bg: 40 62 25;
+  --wrong-bg: 70 30 32;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-surface text-ink font-sans antialiased; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
