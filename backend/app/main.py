@@ -6,8 +6,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.exc import OperationalError
 
 from app.core.config import get_settings
+from app.core.errors import register_error_handlers
 from app.db.base import SessionLocal
-from app.routers import health
+from app.routers import achievements, course, dev, health, hearts, leaderboard, lessons, me
 from app.seed import seed_all
 
 settings = get_settings()
@@ -25,7 +26,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Duolingo Clone API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Duolingo Clone API", version="0.2.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -33,5 +34,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+register_error_handlers(app)
 
-app.include_router(health.router, prefix="/api")
+for r in (health, course, me, lessons, hearts, leaderboard, achievements):
+    app.include_router(r.router, prefix="/api")
+if settings.enable_dev_endpoints:
+    app.include_router(dev.router, prefix="/api")
