@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     heart_regen_hours: int = 4
     base_lesson_xp: int = 10
     perfect_lesson_bonus_xp: int = 5
+    legendary_lesson_xp: int = 20
+    legendary_time_limit_seconds: int = 240
+    lesson_gems_reward: int = 5
+    refill_cost_gems: int = 350
 
     @property
     def cors_origin_list(self) -> list[str]:
