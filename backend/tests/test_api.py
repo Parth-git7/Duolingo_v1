@@ -23,7 +23,7 @@ def test_me_and_path(client):
     path = client.get("/api/course/path").json()
     skills = [s for u in path["units"] for s in u["skills"]]
     assert [s["state"] for s in skills[:3]] == ["completed", "available", "locked"]
-    assert client.get("/api/me").json()["stats"]["total_xp"] == done["total_xp"]
+    assert skills[0]["legendary_lesson_id"] and skills[1]["is_current"] and skills[1]["next_lesson_id"]
 
 
 def test_full_lesson_over_http(client, db, solve):
