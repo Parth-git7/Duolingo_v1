@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000"
     default_user_id: int = 1
     enable_dev_endpoints: bool = True
+    auto_seed: bool = True  # seed demo content on startup if the DB is empty
 
     # Game rules (kept here so they are tweakable and testable)
     max_hearts: int = 5
