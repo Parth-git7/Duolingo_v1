@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "sqlite:///./duolingo.db"
-    cors_origins: str = "http://localhost:3000"
+    cors_origins: str = "http://localhost:3000,http://192.168.1.137:3000"
     default_user_id: int = 1
     enable_dev_endpoints: bool = True
     auto_seed: bool = True  # seed demo content on startup if the DB is empty

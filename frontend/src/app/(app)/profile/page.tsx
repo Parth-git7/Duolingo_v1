@@ -68,16 +68,12 @@ export default function ProfilePage() {
       </div>
       {achievements.isPending && <PageSkeleton rows={3} />}
       {achievements.isError && <PageError message="Couldn't load achievements." onRetry={() => achievements.refetch()} />}
-      {achievements.data && (
+      {achievements.data?.length === 0 && (
+        <EmptyState pose="sleepy" title="No achievements yet" body="Complete lessons to start earning badges." />
+      )}
+      {!!achievements.data?.length && (
         <div className="grid gap-3 sm:grid-cols-2">
-          {achievements.data && achievements.data.length === 0 && (
-            <EmptyState pose="sleepy" title="No achievements yet" body="Complete lessons to start earning badges." />
-          )}
-          {achievements.data && achievements.data.length > 0 && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              {achievements.data.map((a) => <AchievementCard key={a.code} a={a} />)}
-            </div>
-          )}
+          {achievements.data.map((a) => <AchievementCard key={a.code} a={a} />)}
         </div>
       )}
     </div>
