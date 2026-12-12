@@ -8,6 +8,8 @@ venv/
 # Environment variables
 .env
 .env.*
+!.env.example
+*.tsbuildinfo
 
 # Database
 *.db

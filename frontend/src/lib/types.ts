@@ -44,3 +44,43 @@ export interface Unit {
 }
 
 export interface CoursePath { course: CourseBrief; units: Unit[] }
+
+// ---------- lesson loop ----------
+export type Direction = "to_target" | "to_source";
+export interface Pair { left: string; right: string }
+export type AnswerValue = string | Pair[];
+
+interface ExerciseBase { id: number; position: number; audio_text: string | null }
+
+/** Mirrors each Pydantic `.public()` view (answers are never sent). */
+export type Exercise = ExerciseBase &
+  (
+    | { type: "multiple_choice"; prompt: string; emoji: string | null; options: string[] }
+    | { type: "translate_word_bank"; prompt: string; source: string; direction: Direction; word_bank: string[] }
+    | { type: "match_pairs"; prompt: string; left: string[]; right: string[] }
+    | { type: "fill_blank"; prompt: string; sentence: string; translation: string; options: string[] }
+    | { type: "type_answer"; prompt: string; source: string; direction: Direction; placeholder: string }
+    | { type: "listen_tap"; prompt: string; word_bank: string[] }
+  );
+
+export interface LessonBrief { id: number; level: number; type: "normal" | "legendary" | "practice"; skill_id: number; skill_title: string }
+
+export interface StartOut {
+  attempt_id: number;
+  lesson: LessonBrief;
+  hearts: Hearts;
+  time_limit_seconds: number | null;
+  exercises: Exercise[];
+}
+
+export interface AnswerOut { correct: boolean; correct_answer: string; lesson_failed: boolean; hearts: Hearts }
+
+export interface Achievement { code: string; title: string; description: string; icon: string; tier: number }
+
+export interface CompleteOut {
+  xp_earned: number; base_xp: number; bonus_xp: number; mistakes: number; accuracy: number; duration_ms: number;
+  total_xp: number; gems: number; streak: Streak; daily_goal: DailyGoal; goal_reached_now: boolean;
+  skill: { skill_id: number; level_completed: number; total_levels: number; skill_completed: boolean; unlocked_skill_id: number | null };
+  new_achievements: Achievement[];
+  hearts: Hearts;
+}

@@ -27,6 +27,7 @@ def test_me_and_path(client):
 
 
 def test_full_lesson_over_http(client, db, solve):
+    before = client.get("/api/me").json()["stats"]["total_xp"]
     skill = next(s for u in client.get("/api/course/path").json()["units"] for s in u["skills"] if s["is_current"])
     start = client.post(f"/api/lessons/{skill['next_lesson_id']}/start").json()
     for ex in start["exercises"]:
@@ -35,8 +36,8 @@ def test_full_lesson_over_http(client, db, solve):
         assert r.status_code == 200 and r.json()["correct"]
     done = client.post(f"/api/attempts/{start['attempt_id']}/complete").json()
     assert done["xp_earned"] == 15
-    assert client.get("/api/me").json()["stats"]["total_xp"] == 65 + 15 - 15 + 15 - 15 + 0 or True
-
+    assert client.get("/api/me").json()["stats"]["total_xp"] == before + 15
+    
 
 def test_errors_are_structured(client):
     r = client.post("/api/lessons/999/start")

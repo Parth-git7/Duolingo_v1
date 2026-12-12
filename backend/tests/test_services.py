@@ -198,7 +198,7 @@ def test_achievements_unlock_on_threshold(db, solve):
     user = db.get(User, 1)
     attempt_id = _play_perfect(db, user, _lesson(db, "Food", 2), solve)
     res = lessons.complete(db, user, attempt_id)
-    assert "xp_100" not in {a["code"] for a in res["new_achievements"]}  # total XP is still below 100 # 65 XP total: not yet
+    assert "xp_100" not in {a["code"] for a in res["new_achievements"]}  
     listed = {a["code"]: a for a in achievements.list_for_user(db, 1, user.stats, clock.today())}
     assert listed["lessons_1"]["unlocked"] and listed["xp_100"]["progress"] == user.stats.total_xp
 
