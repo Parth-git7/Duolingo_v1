@@ -1,18 +1,25 @@
+"use client";
+
+import { forwardRef } from "react";
 import type { Unit } from "@/lib/types";
 
-export function UnitBanner({ unit }: { unit: Unit }) {
+export const UnitBanner = forwardRef<HTMLDivElement, { unit: Unit }>(function UnitBanner({ unit }, ref) {
   return (
     <div
-      className="sticky top-14 z-10 flex items-center justify-between rounded-duo px-5 py-4 text-white shadow-[0_4px_0_rgba(0,0,0,0.2)] xl:top-4"
-      style={{ backgroundColor: unit.color }}
+      ref={ref}
+      className="sticky top-14 z-10 mt-3 flex items-center justify-between rounded-duo border-b-4 px-4 py-2.5 text-white transition-colors duration-300 xl:top-4"
+      style={{
+        backgroundColor: unit.color,
+        borderBottomColor: `color-mix(in srgb, ${unit.color} 72%, black)`,
+      }}
     >
       <div>
-        <p className="text-sm font-extrabold uppercase tracking-wider opacity-80">Unit {unit.position}</p>
-        <h2 className="text-xl font-extrabold">{unit.description}</h2>
+        <p className="text-xs font-extrabold uppercase tracking-wider opacity-80">Unit {unit.position}</p>
+        <h2 className="text-lg font-extrabold leading-snug">{unit.description}</h2>
       </div>
-      <span className="rounded-duo bg-black/15 px-3 py-1 text-sm font-extrabold">
+      <span className="rounded-duo bg-black/15 px-2.5 py-0.5 text-xs font-extrabold">
         {unit.completed_skills}/{unit.skills.length}
       </span>
     </div>
   );
-}
+});

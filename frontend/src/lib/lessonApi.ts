@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError } from "./api";
 import { useLessonStore } from "./lessonStore";
-import type { AnswerOut, AnswerValue, CompleteOut, RefillOut, StartOut } from "./types";
+import type { AnswerOut, AnswerValue, CompleteOut, RefillOut, StartOut, ExplainOut } from "./types";
 
 export const startLesson = (lessonId: number) =>
   api<StartOut>(`/lessons/${lessonId}/start`, { method: "POST" });
@@ -51,5 +51,15 @@ export function useRefillHearts() {
   return useMutation({
     mutationFn: () => api<RefillOut>("/hearts/refill", { method: "POST" }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["me"] }),
+  });
+}
+
+export function useExplainMistake() {
+  return useMutation({
+    mutationFn: (exerciseId: number) =>
+      api<ExplainOut>(`/attempts/${useLessonStore.getState().attemptId}/explain`, {
+        method: "POST",
+        body: JSON.stringify({ exercise_id: exerciseId }),
+      }),
   });
 }

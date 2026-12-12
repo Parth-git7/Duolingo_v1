@@ -67,6 +67,35 @@ const config: Config = {
           "30%": { opacity: "1" },
           "100%": { opacity: "0", transform: "translateY(-80px) scale(1)" },
         },
+        "wing-wave": {
+          "0%,100%": { transform: "rotate(-6deg)" },
+          "50%": { transform: "rotate(12deg)" },
+        },
+        "mascot-bob": {
+          "0%,100%": { transform: "translateY(0) scale(1)" },
+          "50%": { transform: "translateY(-4px) scale(1.02)" },
+        },
+        "mascot-celebrate": {
+          "0%,100%": { transform: "translateY(0) scale(1)" },
+          "40%": { transform: "translateY(-10px) scale(1.05) rotate(-3deg)" },
+          "60%": { transform: "translateY(-6px) scale(1.03) rotate(3deg)" },
+        },
+        "mascot-think": {
+          "0%,100%": { transform: "rotate(-2deg)" },
+          "50%": { transform: "rotate(3deg) translateY(-3px)" },
+        },
+        "mascot-sad": {
+          "0%,100%": { transform: "translateY(0) scaleY(1)" },
+          "50%": { transform: "translateY(3px) scaleY(0.98)" },
+        },
+        "mascot-sleep": {
+          "0%,100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.03, 0.98)" },
+        },
+        "ring-pulse": {
+          "0%,100%": { transform: "scale(1)", opacity: "0.55" },
+          "50%": { transform: "scale(1.14)", opacity: "1" },
+        },
       },
       animation: {
         shake: "shake 0.35s ease-in-out",
@@ -76,6 +105,13 @@ const config: Config = {
         "flame-glow": "flame-glow 1.8s ease-in-out infinite",
         rise: "rise 0.45s ease-out both",
         spark: "spark 1.6s ease-out infinite",
+        "wing-wave": "wing-wave 1.1s ease-in-out infinite",
+        "mascot-bob": "mascot-bob 2.4s ease-in-out infinite",
+        "mascot-celebrate": "mascot-celebrate 1.4s ease-in-out infinite",
+        "mascot-think": "mascot-think 2.8s ease-in-out infinite",
+        "mascot-sad": "mascot-sad 3s ease-in-out infinite",
+        "mascot-sleep": "mascot-sleep 3.2s ease-in-out infinite",
+        "ring-pulse": "ring-pulse 1.8s ease-in-out infinite",
       },
       
     },

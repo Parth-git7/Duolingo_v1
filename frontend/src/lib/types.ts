@@ -101,3 +101,5 @@ export interface AchievementStatus extends Achievement { progress: number; thres
 export type DailyGoalChoice = 10 | 20 | 30 | 50;
 export interface SettingsPatch { daily_goal_xp?: DailyGoalChoice; dark_mode?: boolean; sound_on?: boolean }
 export interface DevClock { now: string; today: string }
+
+export interface ExplainOut { explanation: string; cached: boolean; remaining: number }

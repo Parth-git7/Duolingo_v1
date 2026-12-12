@@ -4,16 +4,12 @@ import { useRouter } from "next/navigation";
 import { Button3D } from "@/components/ui/Button3D";
 import { cn } from "@/lib/cn";
 import type { Skill } from "@/lib/types";
-import { Icon } from "@/components/ui/Icon";
 
-
-const GOLD = "#FFC800";
 
 interface Props { skill: Skill; color: string; open: boolean; onToggle: () => void }
 
 export function SkillNode({ skill, color, open, onToggle }: Props) {
   const locked = skill.state === "locked";
-  const completed = skill.state === "completed";
   const pct = (100 * skill.level_completed) / skill.total_levels;
 
   return (
@@ -24,43 +20,37 @@ export function SkillNode({ skill, color, open, onToggle }: Props) {
         </span>
       )}
       <div className="relative h-[88px] w-[88px]">
-        {!locked && (
-          <svg viewBox="0 0 88 88" className="absolute inset-0 -rotate-90">
-            <circle cx="44" cy="44" r="40" fill="none" strokeWidth="6" className="stroke-line" />
-            {pct > 0 && (
-              <circle
-                cx="44" cy="44" r="40" fill="none" strokeWidth="6" strokeLinecap="round"
-                pathLength={100} strokeDasharray={`${pct} 100`} className="stroke-bee"
-              />
-            )}
-          </svg>
+        {skill.is_current && (
+          <div className="pointer-events-none absolute inset-0 animate-ring-pulse">
+            <svg viewBox="0 0 88 88" className="h-full w-full -rotate-90">
+              <circle cx="44" cy="44" r="40" fill="none" strokeWidth="6" className="stroke-line" />
+              {pct > 0 && (
+                <circle
+                  cx="44" cy="44" r="40" fill="none" strokeWidth="6" strokeLinecap="round"
+                  pathLength={100} strokeDasharray={`${pct} 100`} className="stroke-bee"
+                />
+              )}
+            </svg>
+          </div>
         )}
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={open}
           aria-label={skill.title}
-          style={locked ? undefined : { backgroundColor: completed ? GOLD : color }}
+          style={locked ? undefined : { backgroundColor: color }}
           className={cn(
-            "absolute inset-[10px] flex items-center justify-center rounded-full text-3xl",
-            "shadow-[0_6px_0_rgba(0,0,0,0.25)] transition-transform duration-75 active:translate-y-1.5 active:shadow-none",
+            "absolute left-[10px] top-[10px] flex h-[62px] w-[68px] items-center justify-center rounded-full text-3xl",
+            "shadow-[0_6px_0_rgba(0,0,0,0.25)] dark:shadow-[0_6px_0_rgba(255,255,255,0.25)] transition-[transform,box-shadow] duration-75 active:translate-y-[6px] active:shadow-none dark:active:shadow-none",
             "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-macaw",
             locked && "bg-line",
           )}
         >
-          <span className={cn(locked && "opacity-60")}>{locked ? (
-              <Icon name="lock" size={36} className="opacity-70" />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={`/skills/${skill.icon}.svg`} alt="" width={52} height={52} draggable={false} />
-            )}
+          <span className={cn(locked && "opacity-50 grayscale")}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/skills/${skill.icon}.svg`} alt="" width={46} height={46} draggable={false} />
           </span>
         </button>
-        {skill.level_completed > 0 && (
-          <span className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border-2 border-line bg-surface px-2 text-xs font-extrabold">
-            <Icon name="crown" size={16} /> {skill.level_completed}
-          </span>
-        )}
       </div>
       {open && <Popover skill={skill} color={color} />}
     </div>
@@ -70,7 +60,7 @@ export function SkillNode({ skill, color, open, onToggle }: Props) {
 function Popover({ skill, color }: { skill: Skill; color: string }) {
   const router = useRouter();
   return (
-    <div className="absolute left-1/2 top-full z-20 mt-5 w-56 -translate-x-1/2">
+    <div className="absolute left-1/2 top-full z-[5] mt-5 w-56 -translate-x-1/2">
       <div className="animate-pop rounded-duo border-2 border-line bg-surface p-4 text-center shadow-lg">
         <h3 className="text-lg font-extrabold" style={{ color: skill.state === "locked" ? undefined : color }}>
           {skill.title}

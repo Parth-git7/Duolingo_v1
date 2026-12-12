@@ -187,6 +187,7 @@ export default function LessonPage() {
         onCheck={onCheck}
         onContinue={onContinue}
         praiseSeed={step}
+        exerciseId={current?.id ?? null}
       />
       <QuitModal open={quitOpen} onKeep={() => setQuitOpen(false)} onQuit={confirmQuit} />
     </div>
