@@ -68,8 +68,8 @@ const config: Config = {
           "100%": { opacity: "0", transform: "translateY(-80px) scale(1)" },
         },
         "wing-wave": {
-          "0%,100%": { transform: "rotate(-6deg)" },
-          "50%": { transform: "rotate(12deg)" },
+          "0%,100%": { transform: "rotate(-5deg)" },
+          "50%": { transform: "rotate(9deg)" },
         },
         "mascot-bob": {
           "0%,100%": { transform: "translateY(0) scale(1)" },

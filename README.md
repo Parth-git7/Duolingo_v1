@@ -33,9 +33,9 @@ npm run dev                   # http://localhost:3000
 - `frontend/src/components/ui/Button3D.tsx` the signature 3D button
 
 ## Seed data (Phase 1)
-- `app/seed/content_data.py` compact Spanish vocab: 3 units, 9 skills (6 words + 4 phrases each)
+- `app/seed/content_data.py` compact Spanish vocab: 3 units, 15 skills (6 words + 4 phrases each)
 - `app/seed/exercise_factory.py` deterministic generator -> 10-12 varied exercises per lesson
-- Per skill: lessons at levels 1-3 (crowns) + level 4 = `legendary` challenge -> 36 lessons, 396 exercises
+- Per skill: lessons at levels 1-3 (crowns) + level 4 = `legendary` challenge -> 60 lessons, 660 exercises
 - Demo learner `learner` (id 1): 3-day streak, skill 1 complete, skill 2 started, 3 achievements
 - 14 seeded rivals in the Bronze league for the leaderboard
 - Every payload is validated at seed time by `app/schemas/exercise_payloads.py`

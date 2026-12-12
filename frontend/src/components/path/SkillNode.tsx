@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Button3D } from "@/components/ui/Button3D";
 import { cn } from "@/lib/cn";
 import type { Skill } from "@/lib/types";
+import { glyphFor, NodeGlyph } from "./NodeGlyph";
 
 
 interface Props { skill: Skill; color: string; open: boolean; onToggle: () => void }
@@ -46,9 +47,8 @@ export function SkillNode({ skill, color, open, onToggle }: Props) {
             locked && "bg-line",
           )}
         >
-          <span className={cn(locked && "opacity-50 grayscale")}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/skills/${skill.icon}.svg`} alt="" width={46} height={46} draggable={false} />
+          <span className={locked ? "text-hare" : "text-white"}>
+            <NodeGlyph name={glyphFor(skill.position)} size={38} />
           </span>
         </button>
       </div>

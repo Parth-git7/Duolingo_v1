@@ -18,9 +18,9 @@ def count(db, model):
 
 def test_seed_shape(db):
     seed_all(db)
-    assert count(db, Course) == 1 and count(db, Unit) == 3 and count(db, Skill) == 9
-    assert count(db, Lesson) == 36  # 3 crowns + 1 legendary per skill
-    assert db.scalar(select(func.count()).select_from(Lesson).where(Lesson.type == LessonType.LEGENDARY)) == 9
+    assert count(db, Course) == 1 and count(db, Unit) == 3 and count(db, Skill) == 15
+    assert count(db, Lesson) == 60  # 3 crowns + 1 legendary per skill
+    assert db.scalar(select(func.count()).select_from(Lesson).where(Lesson.type == LessonType.LEGENDARY)) == 15
     assert count(db, League) == 10 and count(db, Achievement) == 11
     assert count(db, LeagueMembership) == 15  # demo + 14 rivals
     assert db.get(User, 1).username == "learner"  # matches DEFAULT_USER_ID
