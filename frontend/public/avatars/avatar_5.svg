@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#FF4B4B" />
+  
+  <path d="M32 128 C32 106 46 98 64 98 C82 98 96 106 96 128 Z" fill="#E5E5E5" />
+  <path d="M36 128 C36 110 48 102 64 102 C80 102 92 110 92 128 Z" fill="#FFFFFF" />
+  
+  <rect x="34" y="12" width="20" height="48" rx="10" transform="rotate(-10 44 36)" fill="#E5E5E5" />
+  <rect x="34" y="10" width="20" height="46" rx="10" transform="rotate(-10 44 33)" fill="#FFFFFF" />
+  <rect x="39" y="17" width="10" height="32" rx="5" transform="rotate(-10 44 33)" fill="#CE82FF" />
+  <rect x="74" y="12" width="20" height="48" rx="10" transform="rotate(10 84 36)" fill="#E5E5E5" />
+  <rect x="74" y="10" width="20" height="46" rx="10" transform="rotate(10 84 33)" fill="#FFFFFF" />
+  <rect x="79" y="17" width="10" height="32" rx="5" transform="rotate(10 84 33)" fill="#CE82FF" />
+  
+  <rect x="26" y="48" width="76" height="58" rx="29" fill="#E5E5E5" />
+  <rect x="26" y="44" width="76" height="58" rx="29" fill="#FFFFFF" />
+  
+  <circle cx="48" cy="70" r="6" fill="#4B4B4B" />
+  <circle cx="46" cy="68" r="2" fill="#FFFFFF" />
+  <circle cx="80" cy="70" r="6" fill="#4B4B4B" />
+  <circle cx="78" cy="68" r="2" fill="#FFFFFF" />
+  
+  <ellipse cx="38" cy="80" rx="6" ry="4" fill="#CE82FF" />
+  <ellipse cx="90" cy="80" rx="6" ry="4" fill="#CE82FF" />
+  
+  <ellipse cx="64" cy="78" rx="6" ry="4.5" fill="#FF9600" />
+  <rect x="59" y="85" width="4.5" height="7" rx="2" fill="#E5E5E5" />
+  <rect x="64.5" y="85" width="4.5" height="7" rx="2" fill="#E5E5E5" />
+  <path d="M55 83 C58 88 62 88 64 84 C66 88 70 88 73 83 C70 85 66 85 64 81 C62 85 58 85 55 83 Z" fill="#4B4B4B" />
+</svg>

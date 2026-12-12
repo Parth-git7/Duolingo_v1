@@ -19,6 +19,8 @@ interface LessonState {
   phase: Phase;
   feedback: Feedback | null;
   failReason: FailReason | null;
+  step: number;
+  
 
   init: (s: StartOut) => void;
   recordAnswer: (out: AnswerOut) => void;
@@ -30,7 +32,7 @@ interface LessonState {
 const empty = {
   attemptId: null, lesson: null, hearts: null, timeLimit: null, startedAt: 0,
   queue: [], total: 0, solved: 0, mistakes: 0, phase: "answering" as Phase,
-  feedback: null, failReason: null,
+  feedback: null, failReason: null, step: 0,
 };
 
 export const useLessonStore = create<LessonState>((set, get) => ({
@@ -59,21 +61,19 @@ export const useLessonStore = create<LessonState>((set, get) => ({
   advance: () => {
     const st = get();
     if (st.phase !== "feedback" || !st.feedback) return;
+    const step = st.step + 1;
 
     if (st.feedback.lessonFailed) {
-      // Legendary: first mistake ends it. Otherwise: ran out of hearts.
-      const reason: FailReason = st.lesson?.type === "legendary" && (st.hearts?.hearts ?? 0) > 0 ? "legendary" : "hearts";
-      return set({ phase: "failed", failReason: reason, feedback: null });
+        const reason: FailReason = st.lesson?.type === "legendary" && (st.hearts?.hearts ?? 0) > 0 ? "legendary" : "hearts";
+        return set({ phase: "failed", failReason: reason, feedback: null, step });
     }
-
     const [head, ...rest] = st.queue;
     if (st.feedback.correct) {
-      set({ queue: rest, solved: st.solved + 1, feedback: null, phase: rest.length ? "answering" : "finished" });
+        set({ queue: rest, solved: st.solved + 1, feedback: null, phase: rest.length ? "answering" : "finished", step });
     } else {
-      // Wrong: must be solved eventually (server requires it), so requeue at the end.
-      set({ queue: [...rest, head], feedback: null, phase: "answering" });
+        set({ queue: [...rest, head], feedback: null, phase: "answering", step });
     }
-  },
+},
 
   fail: (reason) => set({ phase: "failed", failReason: reason, feedback: null }),
   reset: () => set({ ...empty }),

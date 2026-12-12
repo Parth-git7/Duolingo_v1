@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError } from "./api";
 import { useLessonStore } from "./lessonStore";
-import type { AnswerOut, AnswerValue, CompleteOut, StartOut } from "./types";
+import type { AnswerOut, AnswerValue, CompleteOut, RefillOut, StartOut } from "./types";
 
 export const startLesson = (lessonId: number) =>
   api<StartOut>(`/lessons/${lessonId}/start`, { method: "POST" });
@@ -39,7 +39,15 @@ export function useCompleteAttempt() {
 export function useFailAttempt() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: () => api(`/attempts/${useLessonStore.getState().attemptId}/fail`, { method: "POST" }),
+    mutationFn: (attemptId: number) => api(`/attempts/${attemptId}/fail`, { method: "POST" }),
     onSettled: () => qc.invalidateQueries({ queryKey: ["me"] }),
+  });
+}
+
+export function useRefillHearts() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<RefillOut>("/hearts/refill", { method: "POST" }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["me"] }),
   });
 }

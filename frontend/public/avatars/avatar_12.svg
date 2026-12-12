@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#E5E5E5" />
+  
+  <path d="M26 128 C26 104 42 96 64 96 C86 96 102 104 102 128 Z" fill="#2B70C9" />
+  <rect x="34" y="108" width="60" height="7" rx="3.5" fill="#FFFFFF" />
+  <rect x="28" y="120" width="72" height="7" rx="3.5" fill="#FFFFFF" />
+  
+  <circle cx="30" cy="70" r="9" fill="#E5B400" />
+  <circle cx="98" cy="70" r="9" fill="#E5B400" />
+  <circle cx="98" cy="80" r="5" fill="#FFC800" />
+  
+  <rect x="32" y="42" width="64" height="62" rx="30" fill="#E5B400" />
+  <rect x="32" y="38" width="64" height="62" rx="30" fill="#FFC800" />
+  
+  <path d="M32 54 C32 42 46 36 64 36 C82 36 96 42 96 54 Z" fill="#FF4B4B" />
+  
+  <path d="M18 46 C26 24 44 18 64 18 C84 18 102 24 110 46 C96 54 32 54 18 46 Z" fill="#4B4B4B" />
+  <circle cx="64" cy="34" r="7" fill="#FFFFFF" />
+  <rect x="59" y="39" width="10" height="4" rx="2" fill="#FFFFFF" />
+  
+  <polygon points="34,54 94,72 94,77 34,59" fill="#4B4B4B" />
+  <circle cx="49" cy="66" r="10.5" fill="#4B4B4B" />
+  
+  <circle cx="79" cy="66" r="5.5" fill="#4B4B4B" />
+  <circle cx="77.5" cy="64" r="2" fill="#FFFFFF" />
+  
+  <ellipse cx="86" cy="76" rx="5" ry="3.5" fill="#FF9600" />
+  <path d="M52 82 C56 91 72 91 76 82 Z" fill="#4B4B4B" />
+  <path d="M55 82 L73 82 L71 86 L57 86 Z" fill="#FFFFFF" />
+</svg>

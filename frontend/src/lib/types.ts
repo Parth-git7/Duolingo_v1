@@ -84,3 +84,4 @@ export interface CompleteOut {
   new_achievements: Achievement[];
   hearts: Hearts;
 }
+export interface RefillOut { hearts: Hearts; gems: number }

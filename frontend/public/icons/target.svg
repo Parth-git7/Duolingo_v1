@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  
+  <circle cx="32" cy="35" r="26" fill="#EA2B2B" />
+  
+  <circle cx="32" cy="31" r="26" fill="#FF4B4B" />
+  
+  <circle cx="32" cy="31" r="18" fill="#FFFFFF" />
+  
+  <circle cx="32" cy="33" r="10" fill="#EA2B2B" />
+  <circle cx="32" cy="31" r="10" fill="#FF4B4B" />
+  
+  <circle cx="32" cy="31" r="4" fill="#FFFFFF" />
+  
+  <path d="M50 12 L33 29 L37 33 L54 16 Z" fill="#2B70C9" />
+  <polygon points="32 30, 31 34, 35 32" fill="#FFC800" />
+  <polygon points="51 11, 56 9, 58 14, 53 16" fill="#FF9600" />
+</svg>

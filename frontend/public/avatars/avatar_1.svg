@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#CE82FF" />
+  
+  <path d="M30 128 C30 104 44 96 64 96 C84 96 98 104 98 128 Z" fill="#E5B400" />
+  <path d="M34 128 C34 108 46 100 64 100 C82 100 94 108 94 128 Z" fill="#FFC800" />
+  <ellipse cx="64" cy="118" rx="16" ry="14" fill="#FFFFFF" />
+  
+  <path d="M28 56 L26 24 C26 19 32 18 36 21 L56 38 Z" fill="#E5B400" />
+  <path d="M28 52 L27 24 C27 20 32 19 36 22 L54 37 Z" fill="#FFC800" />
+  <path d="M33 46 L32 29 L46 40 Z" fill="#FF9600" />
+  <path d="M100 56 L102 24 C102 19 96 18 92 21 L72 38 Z" fill="#E5B400" />
+  <path d="M100 52 L101 24 C101 20 96 19 92 22 L74 37 Z" fill="#FFC800" />
+  <path d="M95 46 L96 29 L82 40 Z" fill="#FF9600" />
+  
+  <rect x="24" y="38" width="80" height="68" rx="34" fill="#E5B400" />
+  <rect x="24" y="34" width="80" height="68" rx="34" fill="#FFC800" />
+  
+  <rect x="60" y="34" width="8" height="14" rx="4" fill="#FF9600" />
+  <rect x="48" y="36" width="6" height="11" rx="3" fill="#FF9600" />
+  <rect x="74" y="36" width="6" height="11" rx="3" fill="#FF9600" />
+  
+  <ellipse cx="64" cy="82" rx="20" ry="13" fill="#E5E5E5" />
+  <ellipse cx="64" cy="80" rx="20" ry="12" fill="#FFFFFF" />
+  
+  <ellipse cx="38" cy="76" rx="6" ry="4" fill="#FF9600" />
+  <ellipse cx="90" cy="76" rx="6" ry="4" fill="#FF9600" />
+  
+  <rect x="18" y="72" width="14" height="3.5" rx="1.75" fill="#E08600" />
+  <rect x="19" y="80" width="13" height="3.5" rx="1.75" fill="#E08600" />
+  <rect x="96" y="72" width="14" height="3.5" rx="1.75" fill="#E08600" />
+  <rect x="96" y="80" width="13" height="3.5" rx="1.75" fill="#E08600" />
+  
+  <circle cx="46" cy="64" r="6.5" fill="#4B4B4B" />
+  <circle cx="44" cy="61.5" r="2.2" fill="#FFFFFF" />
+  <circle cx="82" cy="64" r="6.5" fill="#4B4B4B" />
+  <circle cx="80" cy="61.5" r="2.2" fill="#FFFFFF" />
+  
+  <path d="M58 74 L70 74 L64 81 Z" fill="#FF4B4B" />
+  <path d="M55 83 C57 88 62 88 64 84 C66 88 71 88 73 83 C70 85 66 85 64 81 C62 85 58 85 55 83 Z" fill="#4B4B4B" />
+</svg>

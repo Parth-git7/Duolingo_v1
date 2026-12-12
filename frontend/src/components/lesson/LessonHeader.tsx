@@ -3,6 +3,8 @@
 import { cn } from "@/lib/cn";
 import { selectProgress, useLessonStore } from "@/lib/lessonStore";
 import { useCountdown } from "@/lib/useCountdown";
+import { useEffect } from "react";
+
 
 interface Props { onQuit: () => void; onTimeUp: () => void }
 
@@ -16,8 +18,12 @@ export function LessonHeader({ onQuit, onTimeUp }: Props) {
   const startedAt = useLessonStore((s) => s.startedAt);
   const left = useCountdown(startedAt, timeLimit);
   const legendary = lesson?.type === "legendary";
+  
 
-  if (left === 0) queueMicrotask(onTimeUp); // parent ignores repeats once phase === "failed"
+  useEffect(() => {
+    if (left === 0) onTimeUp();
+  }, [left, onTimeUp]);
+
 
   return (
     <header className="mx-auto flex w-full max-w-3xl items-center gap-4 px-4 pt-6 sm:gap-6">

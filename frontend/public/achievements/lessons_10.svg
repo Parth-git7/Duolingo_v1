@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path fill="#8E8E8E" d="M64 18C84 18 102 22 108 28C112 32 112 40 112 52C112 84 96 106 69 118C66 119.5 62 119.5 59 118C32 106 16 84 16 52C16 40 16 32 20 28C26 22 44 18 64 18Z" />
+  <path fill="#C0C0C0" d="M64 12C84 12 102 16 108 22C112 26 112 34 112 46C112 78 96 100 69 112C66 113.5 62 113.5 59 112C32 100 16 78 16 46C16 34 16 26 20 22C26 16 44 12 64 12Z" />
+  <path fill="#E5E5E5" d="M64 22C80 22 94 25 99 30C102 33 102 39 102 49C102 74 89 92 68 102C65.5 103.2 62.5 103.2 60 102C39 92 26 74 26 49C26 39 26 33 29 30C34 25 48 22 64 22Z" />
+  <rect fill="#58A700" x="38" y="74" width="54" height="15" rx="5" />
+  <rect fill="#58CC02" x="38" y="70" width="54" height="15" rx="5" />
+  <rect fill="#FFFFFF" x="78" y="73" width="11" height="9" rx="2.5" />
+  <rect fill="#1899D6" x="35" y="57" width="54" height="15" rx="5" />
+  <rect fill="#1CB0F6" x="35" y="53" width="54" height="15" rx="5" />
+  <rect fill="#FFFFFF" x="38" y="56" width="11" height="9" rx="2.5" />
+  <rect fill="#EA2B2B" x="40" y="40" width="52" height="15" rx="5" />
+  <rect fill="#FF4B4B" x="40" y="36" width="52" height="15" rx="5" />
+  <rect fill="#FFFFFF" x="78" y="39" width="11" height="9" rx="2.5" />
+</svg>
