@@ -220,3 +220,12 @@ class TimeTravelIn(BaseModel):
 class ClockOut(BaseModel):
     now: datetime
     today: date
+
+class ExplainIn(BaseModel):
+    exercise_id: int
+
+
+class ExplainOut(BaseModel):
+    explanation: str
+    cached: bool
+    remaining: int

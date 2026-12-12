@@ -7,7 +7,10 @@ import app.models  # noqa: F401
 from app.core.clock import clock
 from app.db.base import Base
 from app.schemas.exercise_payloads import MatchPairs, parse_payload
-
+from fastapi.testclient import TestClient
+from app.db.base import get_db
+from app.main import app
+from app.seed import seed_all
 
 @pytest.fixture()
 def db():
@@ -34,3 +37,10 @@ def _solve(exercise):
 @pytest.fixture()
 def solve():
     return _solve
+
+@pytest.fixture()
+def client(db):
+    seed_all(db)
+    app.dependency_overrides[get_db] = lambda: db
+    yield TestClient(app)
+    app.dependency_overrides.clear()

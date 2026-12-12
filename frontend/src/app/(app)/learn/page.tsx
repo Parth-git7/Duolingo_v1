@@ -18,7 +18,12 @@ export default function LearnPage() {
   // running index so the zigzag continues across units
   let offset = 0;
   return (
-    <div onClick={(e) => e.target === e.currentTarget && setOpenId(null)}>
+    
+      <div
+        onClick={(e) => {
+          if (!(e.target as HTMLElement).closest("[data-skill-node]")) setOpenId(null);
+        }}
+      >
       {data.units.map((unit) => {
         const start = offset;
         offset += unit.skills.length;

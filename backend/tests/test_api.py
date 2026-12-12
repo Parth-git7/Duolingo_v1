@@ -8,13 +8,6 @@ from app.models import Exercise
 from app.seed import seed_all
 
 
-@pytest.fixture()
-def client(db):
-    seed_all(db)
-    app.dependency_overrides[get_db] = lambda: db
-    yield TestClient(app)
-    app.dependency_overrides.clear()
-
 
 def test_me_and_path(client):
     me = client.get("/api/me").json()
@@ -37,7 +30,7 @@ def test_full_lesson_over_http(client, db, solve):
     done = client.post(f"/api/attempts/{start['attempt_id']}/complete").json()
     assert done["xp_earned"] == 15
     assert client.get("/api/me").json()["stats"]["total_xp"] == before + 15
-    
+
 
 def test_errors_are_structured(client):
     r = client.post("/api/lessons/999/start")

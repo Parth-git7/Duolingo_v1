@@ -23,6 +23,14 @@ class Settings(BaseSettings):
     lesson_gems_reward: int = 5
     refill_cost_gems: int = 350
 
+
+    # AI "explain my mistake" (OpenAI). Empty key = feature reports itself unavailable.
+    openai_api_key: str = ""
+    openai_model: str = "gpt-4o-mini"
+    openai_base_url: str = "https://api.openai.com/v1"
+    explain_max_per_attempt: int = 5
+    explain_timeout_seconds: float = 15.0
+    
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]

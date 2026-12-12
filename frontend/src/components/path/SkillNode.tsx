@@ -6,10 +6,7 @@ import { cn } from "@/lib/cn";
 import type { Skill } from "@/lib/types";
 import { Icon } from "@/components/ui/Icon";
 
-const ICONS: Record<string, string> = {
-  hand: "👋", apple: "🍎", paw: "🐾", users: "👥", palette: "🎨",
-  hash: "🔢", home: "🏠", plane: "✈️", book: "📖",
-};
+
 const GOLD = "#FFC800";
 
 interface Props { skill: Skill; color: string; open: boolean; onToggle: () => void }

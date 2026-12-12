@@ -11,6 +11,7 @@ import { useMe } from "@/lib/queries";
 import { playSfx } from "@/lib/sound";
 import type { CompleteOut } from "@/lib/types";
 import { FlameAnimation } from "./FlameAnimation";
+import { LottiePlayer } from "@/components/ui/LottiePlayer";
 
 type StepId = "xp" | "streak" | "goal" | "rewards";
 
@@ -125,7 +126,12 @@ export function CompleteScreen({ data, legendary, onContinue }: Props) {
 
         {step === "streak" && (
           <>
-            <FlameAnimation size={180} />
+            <LottiePlayer
+                src="/lottie/flame.json"
+                loop
+                className="h-[180px] w-[180px]"
+                fallback={<FlameAnimation size={180} />}
+            />
             <div className="animate-rise" style={{ animationDelay: "150ms" }}>
               <h1 className="text-5xl font-extrabold text-fox">{streak.count}</h1>
               <p className="text-2xl font-extrabold text-fox">day streak!</p>
@@ -165,7 +171,15 @@ export function CompleteScreen({ data, legendary, onContinue }: Props) {
 
         {step === "rewards" && (
           <>
-            <Mascot pose="determined" size={120} className="animate-pop" />
+            {data.new_achievements.length > 0 ? (
+            <LottiePlayer
+                    src="/lottie/trophy.json"
+                    className="h-40 w-40"
+                    fallback={<Icon name="trophy" size={96} />}
+                />
+                ) : (
+                <Mascot pose="determined" size={120} className="animate-pop" />
+            )}
             <h1 className="animate-rise text-2xl font-extrabold">Your progress</h1>
             <div className="w-full space-y-3">
               {!legendary && (

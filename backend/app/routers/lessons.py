@@ -1,9 +1,8 @@
 from fastapi import APIRouter
 
 from app.api.deps import CurrentUser, DbSession
-from app.schemas.api import AnswerIn, AnswerOut, CompleteOut, FailOut, StartOut
-from app.services import lessons
-
+from app.schemas.api import AnswerIn, AnswerOut, CompleteOut, FailOut, StartOut, ExplainIn, ExplainOut
+from app.services import explain, lessons
 router = APIRouter(tags=["lessons"])
 
 
@@ -26,3 +25,7 @@ def complete_attempt(attempt_id: int, user: CurrentUser, db: DbSession):
 @router.post("/attempts/{attempt_id}/fail", response_model=FailOut)
 def fail_attempt(attempt_id: int, user: CurrentUser, db: DbSession):
     return lessons.fail(db, user, attempt_id)
+
+@router.post("/attempts/{attempt_id}/explain", response_model=ExplainOut)
+def explain_mistake(attempt_id: int, body: ExplainIn, user: CurrentUser, db: DbSession):
+    return explain.explain(db, user, attempt_id, body.exercise_id)

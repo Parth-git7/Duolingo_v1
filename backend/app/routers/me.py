@@ -21,3 +21,4 @@ def update_settings(body: SettingsIn, user: CurrentUser, db: DbSession):
     out = profile.build_me(db, user, clock.today())
     db.commit()
     return out
+    
