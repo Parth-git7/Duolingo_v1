@@ -7,12 +7,12 @@ export function AchievementCard({ a }: { a: AchievementStatus }) {
     <div className={cn("flex items-center gap-4 rounded-duo border-2 border-line p-4", !a.unlocked && "bg-surface-2/60")}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={a.unlocked ? `/achievements/${a.code}.svg` : "/achievements/locked.svg"}
+        src={`/achievements/${a.code}.svg`}
         alt=""
         width={64}
         height={64}
         draggable={false}
-        className="shrink-0"
+        className={cn("shrink-0", !a.unlocked && "opacity-50 grayscale")}
       />
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
