@@ -29,9 +29,11 @@ export function useCompleteAttempt() {
   return useMutation({
     mutationFn: () => api<CompleteOut>(`/attempts/${useLessonStore.getState().attemptId}/complete`, { method: "POST" }),
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["me"] });
-      qc.invalidateQueries({ queryKey: ["path"] });
-    },
+        qc.invalidateQueries({ queryKey: ["me"] });
+        qc.invalidateQueries({ queryKey: ["path"] });
+        qc.invalidateQueries({ queryKey: ["leaderboard"] });
+        qc.invalidateQueries({ queryKey: ["achievements"] });
+     },
   });
 }
 

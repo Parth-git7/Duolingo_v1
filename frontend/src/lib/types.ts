@@ -85,3 +85,19 @@ export interface CompleteOut {
   hearts: Hearts;
 }
 export interface RefillOut { hearts: Hearts; gems: number }
+
+// ---------- social / settings ----------
+export interface LeaderboardEntry { rank: number; user_id: number; display_name: string; avatar: string; weekly_xp: number; is_me: boolean }
+export interface Leaderboard {
+  league: { name: string; tier: number };
+  week_start: string;
+  days_left: number;
+  promotion_zone: number;
+  my_rank: number;
+  entries: LeaderboardEntry[];
+}
+export interface AchievementStatus extends Achievement { progress: number; threshold: number; unlocked: boolean; unlocked_at: string | null }
+
+export type DailyGoalChoice = 10 | 20 | 30 | 50;
+export interface SettingsPatch { daily_goal_xp?: DailyGoalChoice; dark_mode?: boolean; sound_on?: boolean }
+export interface DevClock { now: string; today: string }
