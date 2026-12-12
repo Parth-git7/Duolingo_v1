@@ -50,12 +50,34 @@ const config: Config = {
           from: { transform: "translateY(100%)" },
           to: { transform: "translateY(0)" },
         },
+        flicker: {
+          "0%,100%": { transform: "scale(1) rotate(-2deg)" },
+          "50%": { transform: "scale(1.08) rotate(2deg)" },
+        },
+        "flame-glow": {
+          "0%,100%": { filter: "drop-shadow(0 0 8px rgba(255,150,0,0.5))" },
+          "50%": { filter: "drop-shadow(0 0 26px rgba(255,200,0,0.95))" },
+        },
+        rise: {
+          from: { opacity: "0", transform: "translateY(18px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        spark: {
+          "0%": { opacity: "0", transform: "translateY(0) scale(0.5)" },
+          "30%": { opacity: "1" },
+          "100%": { opacity: "0", transform: "translateY(-80px) scale(1)" },
+        },
       },
       animation: {
         shake: "shake 0.35s ease-in-out",
         pop: "pop 0.25s ease-out",
         "slide-up": "slide-up 0.25s ease-out",
+        flicker: "flicker 1.2s ease-in-out infinite",
+        "flame-glow": "flame-glow 1.8s ease-in-out infinite",
+        rise: "rise 0.45s ease-out both",
+        spark: "spark 1.6s ease-out infinite",
       },
+      
     },
   },
   plugins: [],
