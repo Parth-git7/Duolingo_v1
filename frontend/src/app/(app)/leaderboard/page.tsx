@@ -7,6 +7,7 @@ import { PageError, PageSkeleton } from "@/components/ui/QueryStates";
 import { cn } from "@/lib/cn";
 import { LEAGUES } from "@/lib/constants";
 import { useLeaderboard } from "@/lib/queries";
+import { EmptyState } from "@/components/ui/EmptyState";
 
 const PODIUM = ["text-bee-dark", "text-hare", "text-fox"]; // gold, silver, bronze
 
@@ -48,7 +49,10 @@ export default function LeaderboardPage() {
         </p>
       </header>
 
-      <ol className="space-y-1">
+        {entries.length === 0 ? (
+        <EmptyState pose="thinking" title="No one's here yet" body="Finish a lesson to join this week's league." />
+      ) : (
+        <ol className="space-y-1">
         {entries.map((e) => (
           <Fragment key={e.user_id}>
             <li
@@ -72,7 +76,7 @@ export default function LeaderboardPage() {
             )}
           </Fragment>
         ))}
-      </ol>
+      </ol>)}
     </div>
   );
 }

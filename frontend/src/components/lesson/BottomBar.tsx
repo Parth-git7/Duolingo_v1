@@ -37,7 +37,7 @@ export function BottomBar({ feedback, canCheck, submitting, onCheck, onContinue,
   return (
     <footer
       className={cn(
-        "border-t-2 px-4 py-4 sm:py-6",
+        "border-t-2 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-6",
         tone === "idle" && "border-line bg-surface",
         tone === "correct" && "animate-slide-up border-transparent bg-correct-bg",
         tone === "wrong" && "animate-slide-up border-transparent bg-wrong-bg",

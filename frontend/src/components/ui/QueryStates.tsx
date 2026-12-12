@@ -1,4 +1,5 @@
 import { Button3D } from "./Button3D";
+import { EmptyState } from "./EmptyState";
 
 export function PageSkeleton({ rows = 6 }: { rows?: number }) {
   return (
@@ -11,11 +12,5 @@ export function PageSkeleton({ rows = 6 }: { rows?: number }) {
 }
 
 export function PageError({ onRetry, message = "Couldn't load this page. Is the API running?" }: { onRetry: () => void; message?: string }) {
-  return (
-    <div className="flex flex-col items-center gap-4 py-24 text-center">
-      <div className="text-6xl">😵</div>
-      <p className="font-bold text-ink-soft">{message}</p>
-      <Button3D onClick={onRetry}>Try again</Button3D>
-    </div>
-  );
+  return <EmptyState pose="sad" title="Oops!" body={message} action={<Button3D onClick={onRetry}>Try again</Button3D>} />;
 }

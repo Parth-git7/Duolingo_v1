@@ -53,7 +53,7 @@ export function LessonHeader({ onQuit, onTimeUp }: Props) {
       </div>
 
       {left != null && (
-        <span className={cn("w-12 text-center text-lg font-extrabold tabular-nums", left <= 30 ? "text-cardinal" : "text-beetle")}>
+        <span className={cn("min-w-[3.5rem] text-center text-lg font-extrabold tabular-nums", left <= 30 ? "text-cardinal" : "text-beetle")}>
           ⏱ {mmss(left)}
         </span>
       )}

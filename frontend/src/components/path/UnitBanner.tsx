@@ -3,7 +3,7 @@ import type { Unit } from "@/lib/types";
 export function UnitBanner({ unit }: { unit: Unit }) {
   return (
     <div
-      className="sticky top-14 z-10 flex items-center justify-between rounded-duo px-5 py-4 text-white shadow-[0_4px_0_rgba(0,0,0,0.2)] lg:top-4"
+      className="sticky top-14 z-10 flex items-center justify-between rounded-duo px-5 py-4 text-white shadow-[0_4px_0_rgba(0,0,0,0.2)] xl:top-4"
       style={{ backgroundColor: unit.color }}
     >
       <div>

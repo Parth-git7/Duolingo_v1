@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Duolingo Clone",
   description: "The free, fun way to learn a language",
 };
-export const viewport: Viewport = { themeColor: "#58CC02" };
+export const viewport: Viewport = { themeColor: "#58CC02", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

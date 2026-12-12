@@ -1,4 +1,5 @@
 import { Button3D } from "@/components/ui/Button3D";
+import { EmptyState } from "@/components/ui/EmptyState";
 
 export function PathSkeleton() {
   return (
@@ -13,10 +14,11 @@ export function PathSkeleton() {
 
 export function PathError({ onRetry }: { onRetry: () => void }) {
   return (
-    <div className="flex flex-col items-center gap-4 py-24 text-center">
-      <div className="text-6xl">😵</div>
-      <p className="font-bold text-ink-soft">Couldn&apos;t load your path. Is the API running?</p>
-      <Button3D onClick={onRetry}>Try again</Button3D>
-    </div>
+    <EmptyState
+      pose="sad"
+      title="Couldn't load your path"
+      body="Check that the API is running, then try again."
+      action={<Button3D onClick={onRetry}>Try again</Button3D>}
+    />
   );
 }

@@ -6,6 +6,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Icon } from "@/components/ui/Icon";
 import { PageError, PageSkeleton } from "@/components/ui/QueryStates";
 import { useAchievements, useLeaderboard, useMe } from "@/lib/queries";
+import { EmptyState } from "@/components/ui/EmptyState";
 
 function StatTile({ icon, value, label }: { icon: React.ReactNode; value: React.ReactNode; label: string }) {
   return (
@@ -69,7 +70,14 @@ export default function ProfilePage() {
       {achievements.isError && <PageError message="Couldn't load achievements." onRetry={() => achievements.refetch()} />}
       {achievements.data && (
         <div className="grid gap-3 sm:grid-cols-2">
-          {achievements.data.map((a) => <AchievementCard key={a.code} a={a} />)}
+          {achievements.data && achievements.data.length === 0 && (
+            <EmptyState pose="sleepy" title="No achievements yet" body="Complete lessons to start earning badges." />
+          )}
+          {achievements.data && achievements.data.length > 0 && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {achievements.data.map((a) => <AchievementCard key={a.code} a={a} />)}
+            </div>
+          )}
         </div>
       )}
     </div>
