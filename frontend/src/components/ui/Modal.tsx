@@ -1,35 +1,29 @@
 "use client";
 
 import { useEffect } from "react";
-import { cn } from "@/lib/cn";
-import { useSpeech } from "@/lib/useSpeech";
 
-interface Props { text: string; slow?: boolean; autoPlay?: boolean; size?: "sm" | "lg"; className?: string }
+interface Props { open: boolean; onClose: () => void; labelledBy?: string; children: React.ReactNode }
 
-export function SpeakerButton({ text, slow, autoPlay, size = "sm", className }: Props) {
-  const { speak, speaking, supported } = useSpeech();
-
+export function Modal({ open, onClose, labelledBy, children }: Props) {
   useEffect(() => {
-    if (autoPlay) speak(text, slow);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
 
-  if (supported !== true) return null;
+  if (!open) return null;
   return (
-    <button
-      type="button"
-      onClick={() => speak(text, slow)}
-      aria-label={slow ? "Play slowly" : "Play audio"}
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-duo border-2 border-b-4 transition-transform",
-        "active:translate-y-[2px] active:border-b-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-macaw",
-        slow ? "border-line bg-surface text-macaw" : "border-macaw-dark bg-macaw text-white",
-        size === "lg" ? "h-16 w-16 text-3xl" : "h-10 w-10 text-xl",
-        speaking && "animate-pulse",
-        className,
-      )}
-    >
-      {slow ? "🐢" : "🔊"}
-    </button>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={labelledBy}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md animate-slide-up rounded-t-3xl bg-surface p-6 sm:animate-pop sm:rounded-3xl"
+      >
+        {children}
+      </div>
+    </div>
   );
 }
