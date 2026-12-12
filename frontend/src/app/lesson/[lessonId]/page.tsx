@@ -15,9 +15,11 @@ import { ApiError } from "@/lib/api";
 import { startLesson, useCompleteAttempt, useFailAttempt, useSubmitAnswer } from "@/lib/lessonApi";
 import { selectCurrent, useLessonStore } from "@/lib/lessonStore";
 import { useMe } from "@/lib/queries";
-import { playSfx, setSoundEnabled } from "@/lib/sound";
 import type { AnswerValue } from "@/lib/types";
 import { useThemeSync } from "@/lib/useThemeSync";
+import { playSfx, preloadSfx, setSoundEnabled } from "@/lib/sound";
+
+
 
 function Splash({ pose, title, children }: { pose: Pose; title?: string; children?: React.ReactNode }) {
   return (
@@ -110,6 +112,8 @@ export default function LessonPage() {
       qc.invalidateQueries({ queryKey: ["me"] });
     }
   }, [phase, completeMutate, qc]);
+
+  useEffect(() => { void preloadSfx(); }, []);
 
   // ----- quit / time up -----
   const closeAttempt = useCallback(() => {

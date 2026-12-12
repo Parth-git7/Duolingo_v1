@@ -1,12 +1,13 @@
 "use client";
 
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 import { useMe } from "@/lib/queries";
 
-function Stat({ icon, value, className, title }: { icon: string; value?: number; className: string; title?: string }) {
+function Stat({ icon, value, className, title }: { icon: IconName; value?: number; className: string; title?: string }) {
   return (
     <span title={title} className={cn("flex items-center gap-1.5 text-lg font-extrabold", className)}>
-      <span>{icon}</span>
+      <Icon name={icon} size={26} />
       {value ?? "–"}
     </span>
   );
@@ -19,10 +20,10 @@ export function StatsBar({ className }: { className?: string }) {
   return (
     <div className={cn("flex items-center gap-5", className)}>
       <span className="text-2xl">{data?.course?.flag ?? "🌐"}</span>
-      <Stat icon="🔥" value={s?.streak.count} className={s?.streak.count ? "text-fox" : "text-hare"} title="Day streak" />
-      <Stat icon="💎" value={s?.gems} className="text-macaw" title="Gems" />
+      <Stat icon={s?.streak.count ? "flame" : "flame-off"} value={s?.streak.count} className={s?.streak.count ? "text-fox" : "text-hare"} title="Day streak" />
+      <Stat icon="gem" value={s?.gems} className="text-macaw" title="Gems" />
       <Stat
-        icon="❤️"
+        icon={s?.hearts.hearts ? "heart" : "heart-empty"}
         value={s?.hearts.hearts}
         className="text-cardinal"
         title={wait ? `Next heart in ${Math.ceil(wait / 60)} min` : "Hearts"}

@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 import { selectProgress, useLessonStore } from "@/lib/lessonStore";
 import { useCountdown } from "@/lib/useCountdown";
 import { useEffect } from "react";
-
+import { Icon } from "@/components/ui/Icon";
 
 interface Props { onQuit: () => void; onTimeUp: () => void }
 
@@ -59,7 +59,9 @@ export function LessonHeader({ onQuit, onTimeUp }: Props) {
       )}
 
       <span className="flex items-center gap-1.5 text-lg font-extrabold text-cardinal" title="Hearts">
-        <span key={hearts?.hearts} className="inline-block animate-pop">❤️</span>
+        <span key={hearts?.hearts} className="inline-block animate-pop">
+            <Icon name={hearts?.hearts ? "heart" : "heart-empty"} size={28} />
+        </span>
         {hearts?.hearts ?? "–"}
       </span>
     </header>

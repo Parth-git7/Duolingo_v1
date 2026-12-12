@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Button3D } from "@/components/ui/Button3D";
 import { cn } from "@/lib/cn";
 import type { Skill } from "@/lib/types";
+import { Icon } from "@/components/ui/Icon";
 
 const ICONS: Record<string, string> = {
   hand: "👋", apple: "🍎", paw: "🐾", users: "👥", palette: "🎨",
@@ -50,11 +51,17 @@ export function SkillNode({ skill, color, open, onToggle }: Props) {
             locked && "bg-line",
           )}
         >
-          <span className={cn(locked && "opacity-60")}>{locked ? "🔒" : (ICONS[skill.icon] ?? "⭐")}</span>
+          <span className={cn(locked && "opacity-60")}>{locked ? (
+              <Icon name="lock" size={36} className="opacity-70" />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`/skills/${skill.icon}.svg`} alt="" width={52} height={52} draggable={false} />
+            )}
+          </span>
         </button>
         {skill.level_completed > 0 && (
-          <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-line bg-surface px-2 text-xs font-extrabold">
-            👑 {skill.level_completed}
+          <span className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border-2 border-line bg-surface px-2 text-xs font-extrabold">
+            <Icon name="crown" size={16} /> {skill.level_completed}
           </span>
         )}
       </div>

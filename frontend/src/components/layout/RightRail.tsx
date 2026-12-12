@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { useMe } from "@/lib/queries";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { StatsBar } from "./StatsBar";
+import { Icon } from "@/components/ui/Icon";
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -20,7 +21,7 @@ function DailyGoalCard() {
   return (
     <Card title="Daily goal">
       <div className="flex items-center gap-3">
-        <span className="text-3xl">{goal.reached ? "✅" : "⚡"}</span>
+        <Icon name={goal.reached ? "goal-check" : "goal-bolt"} size={40} />
         <div className="flex-1">
           <div className="mb-1 flex justify-between text-sm font-bold text-ink-soft">
             <span>Earn {goal.goal} XP</span>
