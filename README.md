@@ -39,7 +39,7 @@ A full-stack clone of Duolingo's learning experience: a skill-tree path, a lesso
 - **Lesson player:** multiple choice, translate with word bank, match pairs, fill in the blank, type the answer, listen and tap (browser text-to-speech). The feedback bar, progress bar and requeue-on-mistake follow the original's behaviour.
 - **Gamification:** XP and perfect-lesson bonus, daily goal, streaks, hearts with time-based regeneration or gem refill, gems, 11 achievements, 10-league weekly leaderboard with promotion.
 - **Legendary challenge:** timed, and a single mistake ends it.
-- **AI "Explain my mistake":** a short tutoring explanation of why the correct answer is right.
+- **AI explanations:** "Explain my mistake" via OpenAI, called server-side only and limited to wrong answers with caching and per-attempt quotas.
 - **Extras:** dark mode, sound effects, responsive layout (mobile, tablet, desktop), dev tools to simulate time.
 - **Placeholders (as allowed by the brief):** Super subscription, gem packs, email/password/sign-out.
 
