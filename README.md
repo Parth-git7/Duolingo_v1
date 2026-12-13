@@ -2,7 +2,7 @@
 
 A full-stack clone of Duolingo's learning experience: a skill-tree path, a lesson player with six exercise types, hearts, XP, streaks, daily goals, weekly leagues, achievements, and an AI "Explain my mistake" tutor.
 
-- **Live demo:** https://duolingo-v1-omega.vercel.app  (free tier: the first request can take ~30-60 s to wake the API)
+- **Live demo:** https://duolingo-v1-omega.vercel.app 
 - **API docs (Swagger):** https://duolingo-api-ivbs.onrender.com/docs
 - **Repository:** https://github.com/Parth-git7/Duolingo_v1
 
