@@ -2,6 +2,7 @@
 
 import { Button3D } from "@/components/ui/Button3D";
 import { Icon } from "@/components/ui/Icon";
+import { Mascot } from "@/components/ui/Mascot";
 import { PageError, PageSkeleton } from "@/components/ui/QueryStates";
 import { ApiError } from "@/lib/api";
 import { REFILL_COST_GEMS } from "@/lib/constants";
@@ -65,9 +66,17 @@ export default function ShopPage() {
       </section>
 
       <section className="flex items-center justify-between gap-4 rounded-duo border-2 border-beetle-dark bg-beetle p-5 text-white">
-        <div>
-          <h2 className="text-xl font-extrabold">Go Super</h2>
-          <p className="font-bold text-white/90">Unlimited hearts and no ads.</p>
+        <div className="flex items-center gap-4">
+          <div
+            className="shrink-0 rounded-full bg-bee/20 p-2"
+            style={{ filter: "hue-rotate(-48deg) saturate(1.35) brightness(1.08) drop-shadow(0 0 12px rgba(255,200,0,0.45))" }}
+          >
+            <Mascot pose="celebrate" size={64} animate={false} />
+          </div>
+          <div>
+            <h2 className="text-xl font-extrabold">Go Super</h2>
+            <p className="font-bold text-white/90">Unlimited hearts and no ads.</p>
+          </div>
         </div>
         <ComingSoon />
       </section>

@@ -1,0 +1,25 @@
+<!-- home.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+
+  <!-- House body lower edge -->
+  <path fill="#E5B400" d="M91 244L256 104L421 244V422C421 439 408 452 391 452H121C104 452 91 439 91 422Z" transform="translate(0 7)"></path>
+
+  <!-- House body -->
+  <path fill="#FFC800" d="M91 244L256 104L421 244V422C421 439 408 452 391 452H121C104 452 91 439 91 422Z"></path>
+
+  <!-- Roof lower edge -->
+  <path fill="#EA2B2B" d="M42 237L232 76C246 64 266 64 280 76L470 237C482 247 482 265 472 277C462 289 444 289 432 279L256 130L80 279C68 289 50 289 40 277C30 265 30 247 42 237Z" transform="translate(0 7)"></path>
+
+  <!-- Roof -->
+  <path fill="#FF4B4B" d="M42 237L232 76C246 64 266 64 280 76L470 237C482 247 482 265 472 277C462 289 444 289 432 279L256 130L80 279C68 289 50 289 40 277C30 265 30 247 42 237Z"></path>
+
+  <!-- Door lower edge -->
+  <path fill="#EA2B2B" d="M205 310H307V452H205Z" transform="translate(0 7)"></path>
+
+  <!-- Door -->
+  <path fill="#FF4B4B" d="M205 310H307V452H205Z"></path>
+
+  <!-- Door knob -->
+  <circle cx="284" cy="383" r="8" fill="#FFC800"></circle>
+
+</svg>

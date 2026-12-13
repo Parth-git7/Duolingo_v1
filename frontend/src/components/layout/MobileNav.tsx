@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 import { NAV } from "./nav";
 
@@ -17,12 +18,11 @@ export function MobileNav() {
             href={item.href}
             aria-label={item.label}
             className={cn(
-              "flex min-w-[56px] flex-col items-center rounded-duo border-2 px-2 py-1",
+              "flex min-w-[56px] items-center justify-center rounded-duo border-2 px-2 py-2",
               active ? "border-macaw bg-macaw/10 text-macaw" : "border-transparent text-ink-soft",
             )}
           >
-            <span className="text-2xl leading-none">{item.icon}</span>
-            <span className="mt-0.5 text-[10px] font-extrabold uppercase tracking-wide">{item.label}</span>
+            <Icon name={item.iconName} size={32} />
           </Link>
         );
       })}

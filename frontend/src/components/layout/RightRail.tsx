@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { useMe } from "@/lib/queries";
 import { ProgressBar } from "@/components/ui/ProgressBar";
@@ -87,13 +86,12 @@ function SuperCard() {
 }
 
 export function RightRail() {
-  const pathname = usePathname();
   return (
     <aside className="sticky top-0 hidden w-[340px] shrink-0 flex-col gap-4 self-start py-6 xl:flex">
       <StatsBar className="justify-between px-1" />
       <DailyGoalCard />
       <WeekCard />
-      {pathname.startsWith("/learn") && <SuperCard />}
+      <SuperCard />
     </aside>
   );
 }

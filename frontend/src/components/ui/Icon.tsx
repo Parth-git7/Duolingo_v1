@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 export type IconName =
   | "heart" | "heart-empty" | "heart-broken" | "gem" | "flame" | "flame-off" | "xp-bolt"
   | "crown" | "crown-off" | "lock" | "check" | "star" | "trophy" | "chest" | "target"
-  | "book" | "goal-check" | "goal-bolt";
+  | "book" | "goal-check" | "goal-bolt" | "home" | "profile" | "settings-gear" | "shop";
 
 export function Icon({ name, size = 24, className }: { name: IconName; size?: number; className?: string }) {
   return (

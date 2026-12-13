@@ -1,0 +1,39 @@
+<!-- shop.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+
+  <!-- Shop body lower edge -->
+  <path fill="#1899D6" d="M75 205H437V423C437 441 423 455 405 455H107C89 455 75 441 75 423Z" transform="translate(0 7)"></path>
+
+  <!-- Shop body -->
+  <path fill="#1CB0F6" d="M75 205H437V423C437 441 423 455 405 455H107C89 455 75 441 75 423Z"></path>
+
+  <!-- Roof lower edge -->
+  <path fill="#EA2B2B" d="M55 189L87 91C91 79 102 72 115 72H397C410 72 421 79 425 91L457 189Z" transform="translate(0 7)"></path>
+
+  <!-- Roof -->
+  <path fill="#FF4B4B" d="M55 189L87 91C91 79 102 72 115 72H397C410 72 421 79 425 91L457 189Z"></path>
+
+  <!-- Awning lower edge -->
+  <path fill="#E5B400" d="M55 178H457V220C457 242 439 258 417 258C395 258 377 242 377 220C377 242 359 258 337 258C315 258 297 242 297 220C297 242 279 258 257 258C235 258 217 242 217 220C217 242 199 258 177 258C155 258 137 242 137 220C137 242 119 258 97 258C75 258 55 242 55 220Z" transform="translate(0 7)"></path>
+
+  <!-- Awning -->
+  <path fill="#FFFFFF" d="M55 178H457V220C457 242 439 258 417 258C395 258 377 242 377 220C377 242 359 258 337 258C315 258 297 242 297 220C297 242 279 258 257 258C235 258 217 242 217 220C217 242 199 258 177 258C155 258 137 242 137 220C137 242 119 258 97 258C75 258 55 242 55 220Z"></path>
+
+  <!-- Red awning stripes -->
+  <path fill="#FF4B4B" d="M55 178H137V220C137 242 119 258 97 258C75 258 55 242 55 220Z"></path>
+  <path fill="#FF4B4B" d="M217 178H297V220C297 242 279 258 257 258C235 258 217 242 217 220Z"></path>
+  <path fill="#FF4B4B" d="M377 178H457V220C457 242 439 258 417 258C395 258 377 242 377 220Z"></path>
+
+  <!-- Door lower edge -->
+  <path fill="#E08600" d="M191 302H321V455H191Z" transform="translate(0 7)"></path>
+
+  <!-- Brown door -->
+  <path fill="#FF9600" d="M191 302H321V455H191Z"></path>
+
+  <!-- Door inset -->
+  <path fill="#E08600" d="M210 321H302V455H210Z"></path>
+
+  <!-- Door knob -->
+  <circle cx="285" cy="390" r="8" fill="#FFC800"></circle>
+
+</svg>
