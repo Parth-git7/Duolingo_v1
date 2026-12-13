@@ -2,7 +2,7 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class HeartsOut(BaseModel):
@@ -200,6 +200,7 @@ class LeaderboardOut(BaseModel):
     week_start: date
     days_left: int
     promotion_zone: int
+    promoted_from: str | None = None
     my_rank: int
     entries: list[LeaderboardEntry]
 
@@ -229,3 +230,6 @@ class ExplainOut(BaseModel):
     explanation: str
     cached: bool
     remaining: int
+
+class AddXpIn(BaseModel):
+    amount: int = Field(default=100, gt=0, le=1000)

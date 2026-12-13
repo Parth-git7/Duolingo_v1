@@ -95,6 +95,7 @@ export interface Leaderboard {
   promotion_zone: number;
   my_rank: number;
   entries: LeaderboardEntry[];
+  promoted_from: string | null;
 }
 export interface AchievementStatus extends Achievement { progress: number; threshold: number; unlocked: boolean; unlocked_at: string | null }
 

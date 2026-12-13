@@ -45,3 +45,9 @@ def test_settings_and_leaderboard_and_dev(client):
     assert len(client.get("/api/achievements").json()) == 11
     before = client.get("/api/dev/clock").json()["today"]
     assert client.post("/api/dev/time-travel", json={"days": 2}).json()["today"] > before
+
+def test_dev_add_xp(client):
+    before = client.get("/api/me").json()["stats"]["total_xp"]
+    assert client.post("/api/dev/add-xp", json={"amount": 100}).status_code == 200
+    assert client.get("/api/me").json()["stats"]["total_xp"] == before + 100
+    assert client.post("/api/dev/add-xp", json={"amount": 0}).status_code == 422

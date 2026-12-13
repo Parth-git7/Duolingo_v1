@@ -212,3 +212,18 @@ def test_leaderboard_rolls_over_to_new_week(db):
     second = leaderboard.standings(db, user, clock.today())
     assert second["week_start"] > first["week_start"] and len(second["entries"]) == 15
     assert sum(e["is_me"] for e in second["entries"]) == 1
+
+def test_top_five_promoted_with_rivals_then_stays(db):
+    seed_all(db)
+    user = db.get(User, 1)
+    xp_svc.add_xp(db, user, user.stats, 500, clock.today())  # beats every seeded rival
+    db.commit()
+
+    clock.advance(days=7)
+    up = leaderboard.standings(db, user, clock.today())
+    assert up["league"]["name"] == "Silver" and up["promoted_from"] == "Bronze"
+    assert len(up["entries"]) == 15 and sum(e["is_me"] for e in up["entries"]) == 1
+
+    clock.advance(days=7)  # earned nothing in Silver: stays, and the banner is gone
+    again = leaderboard.standings(db, user, clock.today())
+    assert again["league"]["name"] == "Silver" and again["promoted_from"] is None

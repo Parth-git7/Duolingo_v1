@@ -21,6 +21,7 @@ export function StatsBar({ className }: { className?: string }) {
     <div className={cn("flex items-center gap-5", className)}>
       <span className="text-2xl">{data?.course?.flag ?? "🌐"}</span>
       <Stat icon={s?.streak.count ? "flame" : "flame-off"} value={s?.streak.count} className={s?.streak.count ? "text-fox" : "text-hare"} title="Day streak" />
+      <Stat icon="xp-bolt" value={s?.total_xp} className="text-bee-dark" title="Total XP" />
       <Stat icon="gem" value={s?.gems} className="text-macaw" title="Gems" />
       <Stat
         icon={s?.hearts.hearts ? "heart" : "heart-empty"}

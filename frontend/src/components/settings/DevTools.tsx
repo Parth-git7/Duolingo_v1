@@ -38,6 +38,8 @@ export function DevTools() {
         <Button3D variant="outline" className={small} disabled={run.isPending} onClick={() => go({ path: "/dev/time-travel", body: { days: 1 }, message: "Moved forward 1 day" })}>+1 day</Button3D>
         <Button3D variant="outline" className={small} disabled={run.isPending} onClick={() => go({ path: "/dev/time-travel", body: { hours: 4 }, message: "Moved forward 4 hours" })}>+4 hours</Button3D>
         <Button3D variant="outline" className={small} disabled={run.isPending} onClick={() => go({ path: "/dev/reset-time", message: "Clock reset" })}>Reset clock</Button3D>
+        <Button3D variant="outline" className={small} disabled={run.isPending} onClick={() => go({ path: "/dev/add-xp", body: { amount: 100 }, message: "Added 100 XP" })}>+100 XP</Button3D>
+        <Button3D variant="outline" className={small} disabled={run.isPending} onClick={() => go({ path: "/dev/time-travel", body: { days: 7 }, message: "Moved forward 1 week" })}>+1 week</Button3D>
         <Button3D
           variant="danger"
           className={small}
