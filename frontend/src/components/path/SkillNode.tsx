@@ -5,12 +5,13 @@ import { Button3D } from "@/components/ui/Button3D";
 import { cn } from "@/lib/cn";
 import type { Skill } from "@/lib/types";
 import { glyphFor, NodeGlyph } from "./NodeGlyph";
-
+import { Icon } from "@/components/ui/Icon";
 
 interface Props { skill: Skill; color: string; open: boolean; onToggle: () => void }
 
 export function SkillNode({ skill, color, open, onToggle }: Props) {
   const locked = skill.state === "locked";
+  const completed = skill.state === "completed";
   const pct = (100 * skill.level_completed) / skill.total_levels;
 
   return (
@@ -21,8 +22,8 @@ export function SkillNode({ skill, color, open, onToggle }: Props) {
         </span>
       )}
       <div className="relative h-[88px] w-[88px]">
-        {skill.is_current && (
-          <div className="pointer-events-none absolute inset-0 animate-ring-pulse">
+        {!locked && (
+          <div className={cn("pointer-events-none absolute inset-0", skill.is_current && "animate-ring-pulse")}>
             <svg viewBox="0 0 88 88" className="h-full w-full -rotate-90">
               <circle cx="44" cy="44" r="40" fill="none" strokeWidth="6" className="stroke-line" />
               {pct > 0 && (
@@ -42,14 +43,20 @@ export function SkillNode({ skill, color, open, onToggle }: Props) {
           style={locked ? undefined : { backgroundColor: color }}
           className={cn(
             "absolute left-[10px] top-[10px] flex h-[62px] w-[68px] items-center justify-center rounded-full text-3xl",
-            "shadow-[0_6px_0_rgba(0,0,0,0.25)] dark:shadow-[0_6px_0_rgba(255,255,255,0.25)] transition-[transform,box-shadow] duration-75 active:translate-y-[6px] active:shadow-none dark:active:shadow-none",
+            "shadow-[0_6px_0_rgba(0,0,0,0.25)] dark:shadow-[0_6px_0_rgba(255,255,255,0.25)] transition-[transform,box-shadow] duration-75",
+            "hover:translate-y-[2px] hover:shadow-[0_4px_0_rgba(0,0,0,0.25)] dark:hover:shadow-[0_4px_0_rgba(255,255,255,0.25)]",
+            "active:translate-y-[6px] active:shadow-none dark:active:shadow-none",
             "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-macaw",
             locked && "bg-line",
           )}
         >
-          <span className={locked ? "text-hare" : "text-white"}>
-            <NodeGlyph name={glyphFor(skill.position)} size={38} />
-          </span>
+          {completed ? (
+            <Icon name="check" size={38} />
+          ) : (
+            <span className={locked ? "text-hare" : "text-white"}>
+              <NodeGlyph name={glyphFor(skill.position)} size={38} />
+            </span>
+          )}
         </button>
       </div>
       {open && <Popover skill={skill} color={color} />}

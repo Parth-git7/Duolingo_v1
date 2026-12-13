@@ -1,0 +1,9 @@
+<!-- spain.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84">
+  <path d="M12 9 Q12 4 18 4 H102 Q108 4 108 10 V67 Q108 73 102 73 H18 Q12 73 12 67 Z" fill="#EA2B2B"></path>
+  <path d="M12 9 Q12 4 18 4 H102 Q108 4 108 10 V64 H12 Z" fill="#FF4B4B"></path>
+  <path d="M12 24 H108 V54 H12 Z" fill="#E5B400"></path>
+  <path d="M12 54 H108 V64 H12 Z" fill="#FF4B4B"></path>
+  <path d="M12 64 H108 V67 Q108 73 102 73 H18 Q12 73 12 67 Z" fill="#EA2B2B"></path>
+  <path d="M12 9 Q12 4 18 4 H102 Q108 4 108 10" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.15"></path>
+</svg>

@@ -9,7 +9,9 @@ export function useThemeSync() {
   const sound = me?.sound_on;
 
   useEffect(() => {
+    if (dark === undefined) return;
     document.documentElement.classList.toggle("dark", !!dark);
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
   }, [dark]);
 
   useEffect(() => {
