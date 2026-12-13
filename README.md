@@ -32,6 +32,8 @@ A full-stack clone of Duolingo's learning experience: a skill-tree path, a lesso
 | Database | SQLite (foreign keys enforced) |
 | AI | OpenAI Chat Completions, called server-side only |
 | Tests | pytest (service-level and HTTP-level) |
+| Deployment | Vercel (frontend) · Render (API, configured via `render.yaml`) |
+| Uptime | UptimeRobot pings `/api/health` every 5 min to keep the free-tier API awake |
 
 ## Features
 
